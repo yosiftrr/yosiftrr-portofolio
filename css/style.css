@@ -148,7 +148,7 @@ img{display:block;max-width:100%}
 .marquee{
   border-block:1px solid rgba(255,255,255,.09);
   background:linear-gradient(90deg,#0a0a0a,#1c1c1c,#0a0a0a);
-  overflow:hidden;padding:20px 0;
+  overflow:hidden;padding:22px 0 52px;
 }
 .marquee-track{
   display:flex;align-items:center;gap:34px;width:max-content;
