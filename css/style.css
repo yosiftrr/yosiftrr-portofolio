@@ -151,9 +151,14 @@ img{display:block;max-width:100%}
   overflow:hidden;padding:22px 0 52px;
 }
 .marquee-track{
-  display:flex;align-items:center;gap:34px;width:max-content;
+  display:flex;align-items:center;width:max-content;
   font-family:"Archivo Black",sans-serif;font-size:20px;text-transform:uppercase;letter-spacing:.04em;
-  color:var(--gray-300);animation:marquee 26s linear infinite;
+  color:var(--gray-300);animation:marquee 34s linear infinite;
+  will-change:transform;
+}
+.marquee-group{
+  display:flex;align-items:center;gap:34px;flex:none;
+  padding-right:150px;
 }
 .marquee-track i{font-style:normal;color:var(--gray-600);font-size:14px}
 @keyframes marquee{to{transform:translateX(-50%)}}
