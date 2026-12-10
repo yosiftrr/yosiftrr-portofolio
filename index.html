@@ -198,15 +198,15 @@
         <label>Email *
           <input type="email" name="email" required autocomplete="email" placeholder="you@brand.com">
         </label>
-        <label>Project Type
-          <select name="type">
-            <option>New Website</option>
-            <option>E-commerce / Shopify Store</option>
-            <option>Redesign</option>
-            <option>Landing Page</option>
-            <option>Something Else</option>
-          </select>
-        </label>
+        <div class="field-label">Project Type
+          <div class="type-pills">
+            <label class="type-pill"><input type="radio" name="type" value="New Website" checked><span>New Website</span></label>
+            <label class="type-pill"><input type="radio" name="type" value="E-commerce / Shopify Store"><span>E-commerce / Shopify Store</span></label>
+            <label class="type-pill"><input type="radio" name="type" value="Redesign"><span>Redesign</span></label>
+            <label class="type-pill"><input type="radio" name="type" value="Landing Page"><span>Landing Page</span></label>
+            <label class="type-pill"><input type="radio" name="type" value="Something Else"><span>Something Else</span></label>
+          </div>
+        </div>
         <label>Tell Me About It
           <textarea name="message" rows="4" placeholder="I run a clothing brand and need a store that..."></textarea>
         </label>
