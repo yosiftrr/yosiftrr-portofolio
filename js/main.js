@@ -4,25 +4,15 @@
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var hasGsap = typeof window.gsap !== "undefined";
 
-  /* Lenis smooth scroll (skipped for reduced motion / if lib failed) */
-  if (!reduced && typeof window.Lenis !== "undefined") {
-    var lenis = new window.Lenis({ lerp: 0.14, smoothWheel: true });
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-    requestAnimationFrame(raf);
-    if (hasGsap && typeof window.ScrollTrigger !== "undefined") {
-      lenis.on("scroll", window.ScrollTrigger.update);
-    }
-  }
+  /* Native scrolling only: Lenis made the scroll feel heavy on the
+     owner's laptop, so it was removed. Anchors use CSS smooth scroll. */
 
   if (!hasGsap || reduced) return; /* fail-visible: content stays as-is */
 
   gsap.registerPlugin(ScrollTrigger);
 
   /* Split hero title into chars for the entrance */
-  document.querySelectorAll(".hero-title .line").forEach(function (line) {
+  document.querySelectorAll(".hero-title .line-1").forEach(function (line) {
     var text = line.textContent;
     line.textContent = "";
     text.split("").forEach(function (ch) {
@@ -38,7 +28,7 @@
   tl.from(".nav", { y: -24, autoAlpha: 0, duration: 0.55 }, 0)
     .from(".hero-badges .badge", { y: 18, autoAlpha: 0, duration: 0.5, stagger: 0.07 }, 0.05)
     .from(".line-1 .char", { yPercent: 115, duration: 0.6, stagger: 0.02 }, 0.1)
-    .from(".line-2 .char", { yPercent: 115, duration: 0.65, stagger: 0.025 }, 0.18)
+    .from(".line-2", { yPercent: 55, autoAlpha: 0, duration: 0.65 }, 0.18)
     .from(".hero-face", { y: 60, scale: 0.95, autoAlpha: 0, duration: 0.75, ease: "power3.out" }, 0.3)
     .from(".hero-bottom > *", { y: 22, autoAlpha: 0, duration: 0.55, stagger: 0.06 }, 0.55)
     .from(".scroll-hint", { autoAlpha: 0, duration: 0.5 }, 0.85);
