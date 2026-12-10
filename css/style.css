@@ -38,7 +38,7 @@ img{display:block;max-width:100%}
   position:fixed;inset:0 0 auto 0;z-index:50;
   display:flex;align-items:center;justify-content:space-between;
   width:100%;padding:16px max(24px,calc((100% - 1440px)/2));
-  background:rgba(5,5,5,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(5,5,5,.88);
   border-bottom:1px solid rgba(255,255,255,.06);
 }
 .logo{font-family:"Archivo Black",sans-serif;font-size:28px;letter-spacing:-1px}
@@ -89,7 +89,7 @@ img{display:block;max-width:100%}
   font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
   padding:9px 18px;border-radius:999px;
   background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:var(--white);
-  backdrop-filter:blur(8px);
+  
 }
 .badge-ghost{background:transparent;color:var(--gray-300);border-color:rgba(255,255,255,.1)}
 .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--white);animation:pulse 2s infinite}
@@ -97,10 +97,10 @@ img{display:block;max-width:100%}
 
 .hero-title{
   font-family:"Archivo Black",sans-serif;
-  line-height:.92;letter-spacing:-.01em;text-transform:uppercase;
+  line-height:1.04;letter-spacing:-.01em;text-transform:uppercase;
   margin-top:34px;position:relative;z-index:1;
 }
-.hero-title .line{display:block;overflow:hidden}
+.hero-title .line{display:block;overflow:hidden;padding:.07em .04em .03em;margin:-.07em -.04em -.03em}
 .hero-title .line-1{
   font-size:clamp(30px,5vw,72px);
   color:transparent;
@@ -122,7 +122,7 @@ img{display:block;max-width:100%}
 }
 .hero-face img{
   width:100%;height:auto;
-  filter:drop-shadow(0 30px 50px rgba(0,0,0,.65));
+  filter:drop-shadow(0 18px 28px rgba(0,0,0,.5));
 }
 
 .hero-bottom{position:relative;z-index:3;margin-top:6px}

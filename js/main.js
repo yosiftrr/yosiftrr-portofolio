@@ -6,7 +6,7 @@
 
   /* Lenis smooth scroll (skipped for reduced motion / if lib failed) */
   if (!reduced && typeof window.Lenis !== "undefined") {
-    var lenis = new window.Lenis({ lerp: 0.09, smoothWheel: true });
+    var lenis = new window.Lenis({ lerp: 0.14, smoothWheel: true });
     function raf(time) {
       lenis.raf(time);
       requestAnimationFrame(raf);
@@ -34,14 +34,14 @@
   });
 
   /* Entrance timeline */
-  var tl = gsap.timeline({ defaults: { ease: "power4.out" } });
-  tl.from(".nav", { y: -30, autoAlpha: 0, duration: 0.9 })
-    .from(".hero-badges .badge", { y: 24, autoAlpha: 0, duration: 0.8, stagger: 0.12 }, "-=0.55")
-    .from(".line-1 .char", { yPercent: 115, duration: 1, stagger: 0.035 }, "-=0.5")
-    .from(".line-2 .char", { yPercent: 115, duration: 1.1, stagger: 0.045 }, "-=0.75")
-    .from(".hero-face", { y: 90, scale: 0.92, autoAlpha: 0, duration: 1.25, ease: "power3.out" }, "-=0.8")
-    .from(".hero-bottom > *", { y: 30, autoAlpha: 0, duration: 0.9, stagger: 0.1 }, "-=0.75")
-    .from(".scroll-hint", { autoAlpha: 0, duration: 0.8 }, "-=0.4");
+  var tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+  tl.from(".nav", { y: -24, autoAlpha: 0, duration: 0.55 }, 0)
+    .from(".hero-badges .badge", { y: 18, autoAlpha: 0, duration: 0.5, stagger: 0.07 }, 0.05)
+    .from(".line-1 .char", { yPercent: 115, duration: 0.6, stagger: 0.02 }, 0.1)
+    .from(".line-2 .char", { yPercent: 115, duration: 0.65, stagger: 0.025 }, 0.18)
+    .from(".hero-face", { y: 60, scale: 0.95, autoAlpha: 0, duration: 0.75, ease: "power3.out" }, 0.3)
+    .from(".hero-bottom > *", { y: 22, autoAlpha: 0, duration: 0.55, stagger: 0.06 }, 0.55)
+    .from(".scroll-hint", { autoAlpha: 0, duration: 0.5 }, 0.85);
 
   /* Face idle float */
   gsap.to(".hero-face img", {
@@ -50,7 +50,7 @@
     ease: "sine.inOut",
     yoyo: true,
     repeat: -1,
-    delay: 1.6
+    delay: 1.1
   });
 
   /* Mouse parallax: face leans toward the cursor, title drifts opposite */
@@ -71,9 +71,9 @@
   /* Scroll reveals (fail-visible: only animate from, never hide in CSS) */
   gsap.utils.toArray(".reveal").forEach(function (el) {
     gsap.from(el, {
-      y: 56,
+      y: 36,
       autoAlpha: 0,
-      duration: 1.05,
+      duration: 0.7,
       ease: "power3.out",
       scrollTrigger: { trigger: el, start: "top 88%", once: true }
     });
@@ -84,8 +84,7 @@
   cards.forEach(function (card, i) {
     if (i === cards.length - 1) return;
     gsap.to(card, {
-      scale: 0.94,
-      filter: "brightness(0.55)",
+      scale: 0.95,
       ease: "none",
       scrollTrigger: {
         trigger: cards[i + 1],
