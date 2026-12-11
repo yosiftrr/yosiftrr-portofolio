@@ -149,23 +149,7 @@
     });
   }
 
-  /* Scramble text on hover: nav links + service titles */
-  var glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&@$";
-  document.querySelectorAll(".nav-links a, .service h3").forEach(function (el) {
-    var original = el.textContent;
-    var frame = null;
-    el.addEventListener("pointerenter", function () {
-      var i = 0;
-      cancelAnimationFrame(frame);
-      (function tick() {
-        el.textContent = original.split("").map(function (ch, idx) {
-          if (ch === " " || idx < i) return ch;
-          return glyphs[Math.floor(Math.random() * glyphs.length)];
-        }).join("");
-        i += 0.6;
-        if (i < original.length) frame = requestAnimationFrame(tick);
-        else el.textContent = original;
-      })();
+})();
     });
   });
 })();
