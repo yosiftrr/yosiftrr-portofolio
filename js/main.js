@@ -125,8 +125,4 @@
       gsap.to(hire, { x: 0, y: 0, duration: 0.7, ease: "elastic.out(1,0.4)" });
     });
   }
-
-})();
-    });
-  });
 })();
