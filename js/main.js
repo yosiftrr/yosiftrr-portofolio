@@ -105,3 +105,67 @@
     window.open(url, "_blank", "noopener");
   });
 })();
+
+/* Living character + micro-interactions (progressive enhancement) */
+(function () {
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced || typeof window.gsap === "undefined") return;
+
+  /* Pupils follow the cursor */
+  var pupils = document.querySelectorAll(".pupil");
+  if (pupils.length) {
+    var px = gsap.quickTo(pupils, "x", { duration: 0.35, ease: "power3.out" });
+    var py = gsap.quickTo(pupils, "y", { duration: 0.35, ease: "power3.out" });
+    window.addEventListener("pointermove", function (e) {
+      var nx = e.clientX / window.innerWidth - 0.5;
+      var ny = e.clientY / window.innerHeight - 0.5;
+      px(nx * 11);
+      py(ny * 7);
+    }, { passive: true });
+
+    /* Blink every few seconds */
+    (function blink() {
+      gsap.to(".lid", {
+        scaleY: 1, duration: 0.07, ease: "power2.in", yoyo: true, repeat: 1,
+        repeatDelay: 0.05,
+        onComplete: function () { gsap.delayedCall(2.4 + Math.random() * 2.6, blink); }
+      });
+    })();
+    gsap.delayedCall(1.6, function () {});
+  }
+
+  /* Magnetic Hire Me button */
+  var hire = document.querySelector(".nav .btn");
+  if (hire && window.matchMedia("(pointer:fine)").matches) {
+    var hx = gsap.quickTo(hire, "x", { duration: 0.4, ease: "power3.out" });
+    var hy = gsap.quickTo(hire, "y", { duration: 0.4, ease: "power3.out" });
+    hire.addEventListener("pointermove", function (e) {
+      var r = hire.getBoundingClientRect();
+      hx((e.clientX - (r.left + r.width / 2)) * 0.35);
+      hy((e.clientY - (r.top + r.height / 2)) * 0.45);
+    });
+    hire.addEventListener("pointerleave", function () {
+      gsap.to(hire, { x: 0, y: 0, duration: 0.7, ease: "elastic.out(1,0.4)" });
+    });
+  }
+
+  /* Scramble text on hover: nav links + service titles */
+  var glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&@$";
+  document.querySelectorAll(".nav-links a, .service h3").forEach(function (el) {
+    var original = el.textContent;
+    var frame = null;
+    el.addEventListener("pointerenter", function () {
+      var i = 0;
+      cancelAnimationFrame(frame);
+      (function tick() {
+        el.textContent = original.split("").map(function (ch, idx) {
+          if (ch === " " || idx < i) return ch;
+          return glyphs[Math.floor(Math.random() * glyphs.length)];
+        }).join("");
+        i += 0.6;
+        if (i < original.length) frame = requestAnimationFrame(tick);
+        else el.textContent = original;
+      })();
+    });
+  });
+})();
