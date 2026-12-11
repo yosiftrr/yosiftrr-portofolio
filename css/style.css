@@ -361,19 +361,19 @@ section[id]{scroll-margin-top:80px}
 
 /* Living character: pupils follow the cursor, eyelids blink */
 .pupil{
-  position:absolute;width:7.6%;aspect-ratio:1;border-radius:50%;
+  position:absolute;width:12.4%;aspect-ratio:1;border-radius:50%;
   background:radial-gradient(circle at 38% 34%,#fff 0 12%,transparent 13%),
              radial-gradient(circle,#120a06 0 58%,#4a2a16 82%,#2a180c 100%);
   transform:translate(-50%,-50%);
   will-change:transform;pointer-events:none;
 }
-.pupil-l{left:32.1%;top:57%}
-.pupil-r{left:66%;top:56.5%}
+.pupil-l{left:30.6%;top:55.9%}
+.pupil-r{left:67.3%;top:55.5%}
 .lid{
   position:absolute;width:15%;height:8.5%;border-radius:50%;
   background:linear-gradient(180deg,#d98f5f,#eda878 55%,#e29a68);
   transform:translate(-50%,-50%) scaleY(0);transform-origin:50% 0;
   pointer-events:none;
 }
-.lid-l{left:32.1%;top:55.5%}
-.lid-r{left:66%;top:55%}
+.lid-l{left:30.6%;top:55.5%}
+.lid-r{left:67.3%;top:55%}

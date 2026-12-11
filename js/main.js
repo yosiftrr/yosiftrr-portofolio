@@ -119,8 +119,8 @@
     window.addEventListener("pointermove", function (e) {
       var nx = e.clientX / window.innerWidth - 0.5;
       var ny = e.clientY / window.innerHeight - 0.5;
-      px(nx * 11);
-      py(ny * 7);
+      px(nx * 7);
+      py(ny * 4);
     }, { passive: true });
 
     /* Blink every few seconds */
