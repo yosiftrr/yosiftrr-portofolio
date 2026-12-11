@@ -106,33 +106,10 @@
   });
 })();
 
-/* Living character + micro-interactions (progressive enhancement) */
+/* Micro-interactions (progressive enhancement) */
 (function () {
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduced || typeof window.gsap === "undefined") return;
-
-  /* Pupils follow the cursor */
-  var pupils = document.querySelectorAll(".pupil");
-  if (pupils.length) {
-    var px = gsap.quickTo(pupils, "x", { duration: 0.35, ease: "power3.out" });
-    var py = gsap.quickTo(pupils, "y", { duration: 0.35, ease: "power3.out" });
-    window.addEventListener("pointermove", function (e) {
-      var nx = e.clientX / window.innerWidth - 0.5;
-      var ny = e.clientY / window.innerHeight - 0.5;
-      px(nx * 7);
-      py(ny * 4);
-    }, { passive: true });
-
-    /* Blink every few seconds */
-    (function blink() {
-      gsap.to(".lid", {
-        scaleY: 1, duration: 0.07, ease: "power2.in", yoyo: true, repeat: 1,
-        repeatDelay: 0.05,
-        onComplete: function () { gsap.delayedCall(2.4 + Math.random() * 2.6, blink); }
-      });
-    })();
-    gsap.delayedCall(1.6, function () {});
-  }
 
   /* Magnetic Hire Me button */
   var hire = document.querySelector(".nav .btn");
